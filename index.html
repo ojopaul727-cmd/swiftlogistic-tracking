@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swiftlogistic | International Shipping</title>
+  <meta name="description" content="Swiftlogistic International Shipping and Parcel Delivery. Secure, reliable worldwide shipping.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #090909;
+      color: #fff;
+    }
+
+    :root {
+      --gold: #d6ad55;
+      --black: #090909;
+      --muted: #aaa;
+    }
+
+    header {
+      background: #101010;
+      border-bottom: 1px solid #29231a;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      min-height: 520px;
+      padding: 100px 7%;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,.82), rgba(0,0,0,.92)),
+        url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=80') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .tag {
+      color: var(--gold);
+      letter-spacing: 4px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: #ccc;
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--gold);
+      color: #090909;
+      padding: 15px 30px;
+      border: none;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .tracking {
+      background: #151515;
+      max-width: 850px;
+      margin: -55px auto 65px;
+      position: relative;
+      padding: 35px;
+      border: 1px solid #4a3b1d;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .tracking h2 {
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .tracking p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .tracking form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .tracking input {
+      flex: 1;
+      min-width: 0;
+      padding: 16px;
+      background: #080808;
+      color: white;
+      border: 1px solid #555;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .tracking button {
+      padding: 16px 25px;
+      background: var(--gold);
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    #tracking-message {
+      margin-top: 18px;
+      color: var(--gold);
+      line-height: 1.6;
+    }
+
+    .section {
+      padding: 65px 7%;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .section-title span {
+      color: var(--gold);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .service {
+      background: #151515;
+      border: 1px solid #302819;
+      padding: 32px 22px;
+      border-radius: 7px;
+    }
+
+    .service .symbol {
+      color: var(--gold);
+      font-size: 35px;
+      margin-bottom: 18px;
+    }
+
+    .service h3 {
+      margin-bottom: 14px;
+      color: var(--gold);
+    }
+
+    .service p {
+      color: #aaa;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .about {
+      background: #121212;
+      padding: 75px 7%;
+      text-align: center;
+    }
+
+    .about p {
+      color: #bbb;
+      max-width: 750px;
+      margin: 20px auto 0;
+      line-height: 1.9;
+    }
+
+    footer {
+      background: #050505;
+      border-top: 1px solid #302819;
+      padding: 35px 7%;
+      text-align: center;
+    }
+
+    footer .logo {
+      margin-bottom: 15px;
+    }
+
+    footer p {
+      color: #888;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    @media(max-width: 600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .hero {
+        padding: 75px 6%;
+      }
+
+      .tracking {
+        margin: -35px 15px 45px;
+        padding: 25px 18px;
+      }
+
+      .tracking form {
+        flex-direction: column;
+      }
+
+      .tracking button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SWIFTLOGISTIC</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#tracking">Track Parcel</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">GLOBAL SHIPPING SOLUTIONS</div>
+
+    <h1>
+      Delivering Your World,
+      <span>One Parcel at a Time.</span>
+    </h1>
+
+    <p>
+      Welcome to Swiftlogistic. Your trusted partner for
+      international shipping, parcel transportation and
+      reliable delivery solutions.
+    </p>
+
+    <a href="#tracking" class="button">TRACK YOUR PARCEL</a>
+  </div>
+</section>
+
+<section class="tracking" id="tracking">
+  <h2>Track Your Shipment</h2>
+
+  <p>
+    Enter your tracking number to check your shipment.
+  </p>
+
+  <form id="tracking-form">
+    <input
+      type="text"
+      id="tracking-number"
+      placeholder="Enter your tracking number"
+      required
+    >
+
+    <button type="submit">TRACK NOW</button>
+  </form>
+
+  <div id="tracking-message"></div>
+</section>
+
+<section class="section" id="services">
+  <h2 class="section-title">Our <span>Services</span></h2>
+
+  <p class="subtitle">
+    Professional shipping solutions designed around your needs.
+  </p>
+
+  <div class="services">
+
+    <div class="service">
+      <div class="symbol">✈</div>
+      <h3>Air Freight</h3>
+      <p>International air transportation for fast and reliable parcel delivery.</p>
+    </div>
+
+    <div class="service">
+      <div class="symbol">🚢</div>
+      <h3>Sea Freight</h3>
+      <p>Shipping solutions for large cargo and international shipments.</p>
+    </div>
+
+    <div class="service">
+      <div class="symbol">📦</div>
+      <h3>Parcel Delivery</h3>
+      <p>Reliable parcel handling and delivery services for customers worldwide.</p>
+    </div>
+
+    <div class="service">
+      <div class="symbol">🌍</div>
+      <h3>Global Logistics</h3>
+      <p>International logistics support for shipments across borders.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 class="section-title">About <span>Swiftlogistic</span></h2>
+
+  <p>
+    Swiftlogistic is dedicated to providing dependable
+    shipping and logistics solutions. Our goal is to make
+    international parcel transportation simple, secure
+    and convenient for every customer.
+  </p>
+</section>
+
+<footer id="contact">
+  <div class="logo">SWIFTLOGISTIC</div>
+
+  <p>International Shipping & Logistics</p>
+  <p>Contact: Add your official company email and phone number</p>
+  <p>© 2026 Swiftlogistic. All Rights Reserved.</p>
+</footer>
+
+<script>
+  document.getElementById("tracking-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const number = document.getElementById("tracking-number").value.trim();
+
+    if (!number) return;
+
+    document.getElementById("tracking-message").textContent =
+      "The live tracking service is being connected. Please check back soon.";
+  });
+</script>
+
+</body>
+</html>
