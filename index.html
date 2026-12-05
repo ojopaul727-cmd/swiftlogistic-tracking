@@ -158,10 +158,16 @@
       border-radius: 4px;
     }
 
+    .tracking button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
     #tracking-message {
       margin-top: 18px;
       color: var(--gold);
-      line-height: 1.6;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
     }
 
     .section {
@@ -285,6 +291,7 @@
     <a href="#tracking">Track Parcel</a>
     <a href="#about">About Us</a>
     <a href="#contact">Contact</a>
+    <a href="admin.html">Staff Login</a>
   </nav>
 </header>
 
@@ -310,9 +317,7 @@
 <section class="tracking" id="tracking">
   <h2>Track Your Shipment</h2>
 
-  <p>
-    Enter your tracking number to check your shipment.
-  </p>
+  <p>Enter your tracking number to check your shipment.</p>
 
   <form id="tracking-form">
     <input
@@ -322,10 +327,10 @@
       required
     >
 
-    <button type="submit">TRACK NOW</button>
+    <button type="submit" id="track-button">TRACK NOW</button>
   </form>
 
-  <div id="tracking-message"></div>
+  <div id="tracking-message" aria-live="polite"></div>
 </section>
 
 <section class="section" id="services">
@@ -377,22 +382,100 @@
 
 <footer id="contact">
   <div class="logo">SWIFTLOGISTIC</div>
-
   <p>International Shipping & Logistics</p>
   <p>Contact: Add your official company email and phone number</p>
   <p>© 2026 Swiftlogistic. All Rights Reserved.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
 <script>
-  document.getElementById("tracking-form").addEventListener("submit", function(e) {
-    e.preventDefault();
+  const trackingForm = document.getElementById("tracking-form");
+  const trackingInput = document.getElementById("tracking-number");
+  const trackingMessage = document.getElementById("tracking-message");
+  const trackButton = document.getElementById("track-button");
 
-    const number = document.getElementById("tracking-number").value.trim();
+  function escapeHTML(value) {
+    return String(value ?? "Not available").replace(/[&<>"']/g, function(char) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[char];
+    });
+  }
 
-    if (!number) return;
+  trackingForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-    document.getElementById("tracking-message").textContent =
-      "The live tracking service is being connected. Please check back soon.";
+    const trackingNumber = trackingInput.value.trim();
+
+    if (!trackingNumber) return;
+
+    trackButton.disabled = true;
+    trackingMessage.textContent = "Searching for your shipment...";
+
+    try {
+      if (typeof supabaseClient === "undefined") {
+        throw new Error("Database connection is not available.");
+      }
+
+      const { data, error } = await supabaseClient.rpc(
+        "track_shipment",
+        { p_tracking_number: trackingNumber }
+      );
+
+      if (error) throw error;
+
+      const parcel = Array.isArray(data) ? data[0] : data;
+
+      if (!parcel || !parcel.tracking_number) {
+        trackingMessage.textContent =
+          "No shipment found. Please check your tracking number.";
+        return;
+      }
+
+      let html = `
+        <div style="background:#090909;padding:20px;margin-top:20px;border:1px solid #d6ad55;border-radius:6px;text-align:left;">
+          <h3 style="color:#d6ad55;margin-bottom:15px;">Shipment Details</h3>
+          <p><strong>Tracking Number:</strong> ${escapeHTML(parcel.tracking_number)}</p>
+          <p><strong>Status:</strong> ${escapeHTML(parcel.status)}</p>
+          <p><strong>Origin:</strong> ${escapeHTML(parcel.origin)}</p>
+          <p><strong>Destination:</strong> ${escapeHTML(parcel.destination)}</p>
+          <p><strong>Current Location:</strong> ${escapeHTML(parcel.current_location)}</p>
+          <h3 style="color:#d6ad55;margin:20px 0 10px;">Tracking History</h3>
+      `;
+
+      const events = Array.isArray(parcel.events) ? parcel.events : [];
+
+      if (events.length > 0) {
+        events.forEach(function(item) {
+          html += `
+            <div style="border-top:1px solid #444;padding:12px 0;">
+              <strong style="color:#d6ad55;">${escapeHTML(item.status)}</strong>
+              <p>${escapeHTML(item.location)}</p>
+              <p>${escapeHTML(item.description)}</p>
+              <small>${escapeHTML(item.created_at)}</small>
+            </div>
+          `;
+        });
+      } else {
+        html += "<p>No tracking updates yet.</p>";
+      }
+
+      html += "</div>";
+      trackingMessage.innerHTML = html;
+
+    } catch (error) {
+      console.error("Tracking error:", error);
+      trackingMessage.textContent =
+        "Unable to retrieve shipment. Please try again later.";
+    } finally {
+      trackButton.disabled = false;
+    }
   });
 </script>
 
