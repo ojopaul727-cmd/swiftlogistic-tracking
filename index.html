@@ -2,481 +2,639 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swiftlogistic | International Shipping</title>
-  <meta name="description" content="Swiftlogistic International Shipping and Parcel Delivery. Secure, reliable worldwide shipping.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Swiftlogistic Fast Delivery - International parcel tracking and delivery enquiries.">
+<meta name="theme-color" content="#102d46">
+<title>Swiftlogistic | International Shipping</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+<style>
+:root {
+  --navy:#102d46;
+  --blue:#1769aa;
+  --sky:#38bdf8;
+  --white:#ffffff;
+  --light:#f2f7fb;
+  --dark:#172b3a;
+  --muted:#647789;
+  --border:#dce6ee;
+  --gold:#f3ad35;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  color:var(--dark);
+  background:var(--white);
+  line-height:1.6;
+}
+.wrap { width:min(1120px,92%); margin:auto; }
+.topbar {
+  background:var(--navy);
+  color:white;
+  padding:9px 0;
+  font-size:13px;
+}
+.topbar .wrap {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+}
+header {
+  position:sticky;
+  top:0;
+  background:white;
+  z-index:10;
+  border-bottom:1px solid var(--border);
+}
+nav {
+  min-height:72px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.brand {
+  font-size:21px;
+  font-weight:900;
+  color:var(--navy);
+  text-decoration:none;
+}
+.brand span { color:var(--blue); }
+.navlinks {
+  display:flex;
+  gap:20px;
+}
+.navlinks a {
+  color:var(--navy);
+  font-size:14px;
+  text-decoration:none;
+}
+.btn {
+  display:inline-block;
+  padding:12px 19px;
+  border:0;
+  border-radius:7px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
+  text-decoration:none;
+  cursor:pointer;
+}
+.btn:hover { background:var(--navy); }
+.hero {
+  background:linear-gradient(110deg,#102d46,#1769aa);
+  color:white;
+  padding:85px 0;
+}
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:35px;
+  align-items:center;
+}
+.hero h1 {
+  font-size:clamp(38px,5vw,60px);
+  line-height:1.1;
+  margin:12px 0;
+}
+.hero p { color:#e0edf6; font-size:17px; }
+.hero-card {
+  background:#ffffff16;
+  border:1px solid #ffffff44;
+  border-radius:15px;
+  padding:30px;
+}
+.hero-card strong { font-size:22px; }
+.section { padding:70px 0; }
+.alt { background:var(--light); }
+.heading {
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 35px;
+}
+.heading h2 {
+  color:var(--navy);
+  font-size:33px;
+  margin-bottom:8px;
+}
+.heading p { color:var(--muted); }
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+}
+.card h3 { color:var(--navy); }
+.card p { color:var(--muted); }
+.panel {
+  max-width:850px;
+  margin:auto;
+  padding:28px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  box-shadow:0 10px 30px #102d4610;
+}
+.panel h3 { color:var(--navy); margin-top:0; }
+.field { margin-bottom:15px; }
+.field label {
+  display:block;
+  font-weight:bold;
+  font-size:13px;
+  margin-bottom:6px;
+}
+.field input,.field textarea,.field select {
+  width:100%;
+  padding:12px;
+  border:1px solid #ccd9e3;
+  border-radius:7px;
+  font:inherit;
+}
+.field textarea { min-height:90px; }
+.track-form {
+  display:flex;
+  gap:10px;
+}
+.track-form input {
+  flex:1;
+  min-width:0;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.message {
+  margin-top:15px;
+  padding:12px;
+  border-radius:7px;
+  background:#edf5fb;
+  color:var(--navy);
+  overflow-wrap:anywhere;
+}
+.message.error { background:#fff0ef; color:#a3261d; }
+.message.success { background:#eaf7ef; color:#17623e; }
+.hidden { display:none !important; }
+.result-card {
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  margin-top:20px;
+}
+.result-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.result-item {
+  background:var(--light);
+  border-radius:7px;
+  padding:12px;
+  overflow-wrap:anywhere;
+}
+.result-item small {
+  display:block;
+  color:var(--muted);
+  text-transform:uppercase;
+  font-size:11px;
+}
+.result-item strong { font-size:14px; }
+.timeline {
+  border-left:2px solid var(--sky);
+  margin:20px 0 0 8px;
+  padding-left:20px;
+}
+.timeline-item {
+  position:relative;
+  padding-bottom:17px;
+}
+.timeline-item:before {
+  content:"";
+  position:absolute;
+  left:-26px;
+  top:6px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--blue);
+}
+.timeline-item strong { color:var(--navy); display:block; }
+.timeline-item small { color:var(--muted); }
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+.contact-box {
+  background:var(--navy);
+  color:white;
+  padding:25px;
+  border-radius:12px;
+}
+.contact-box a { color:#a9ddff; }
+footer {
+  background:#0b2235;
+  color:white;
+  padding:28px 0;
+  font-size:13px;
+}
+footer .wrap {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.whatsapp {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  background:#20b65a;
+  color:white;
+  padding:13px 18px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+  z-index:20;
+}
+@media(max-width:760px) {
+  .navlinks { display:none; }
+  .hero-grid,.contact-grid { grid-template-columns:1fr; }
+  .cards { grid-template-columns:1fr; }
+  .track-form { flex-direction:column; }
+  .result-grid { grid-template-columns:1fr; }
+  .section { padding:50px 0; }
+}
+</style>
 
-    body {
-      background: #090909;
-      color: #fff;
-    }
-
-    :root {
-      --gold: #d6ad55;
-      --black: #090909;
-      --muted: #aaa;
-    }
-
-    header {
-      background: #101010;
-      border-bottom: 1px solid #29231a;
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    .logo {
-      color: var(--gold);
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    nav {
-      display: flex;
-      gap: 25px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    nav a:hover {
-      color: var(--gold);
-    }
-
-    .hero {
-      min-height: 520px;
-      padding: 100px 7%;
-      text-align: center;
-      background:
-        linear-gradient(rgba(0,0,0,.82), rgba(0,0,0,.92)),
-        url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=80') center/cover;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .hero-content {
-      max-width: 850px;
-    }
-
-    .tag {
-      color: var(--gold);
-      letter-spacing: 4px;
-      font-size: 13px;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      font-size: clamp(38px, 6vw, 65px);
-      line-height: 1.15;
-      margin-bottom: 22px;
-    }
-
-    h1 span {
-      color: var(--gold);
-    }
-
-    .hero p {
-      color: #ccc;
-      font-size: 17px;
-      line-height: 1.8;
-      margin-bottom: 30px;
-    }
-
-    .button {
-      display: inline-block;
-      background: var(--gold);
-      color: #090909;
-      padding: 15px 30px;
-      border: none;
-      font-weight: bold;
-      text-decoration: none;
-      cursor: pointer;
-      border-radius: 4px;
-    }
-
-    .tracking {
-      background: #151515;
-      max-width: 850px;
-      margin: -55px auto 65px;
-      position: relative;
-      padding: 35px;
-      border: 1px solid #4a3b1d;
-      border-radius: 8px;
-      text-align: center;
-    }
-
-    .tracking h2 {
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-
-    .tracking p {
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-
-    .tracking form {
-      display: flex;
-      gap: 10px;
-    }
-
-    .tracking input {
-      flex: 1;
-      min-width: 0;
-      padding: 16px;
-      background: #080808;
-      color: white;
-      border: 1px solid #555;
-      border-radius: 4px;
-      outline: none;
-    }
-
-    .tracking button {
-      padding: 16px 25px;
-      background: var(--gold);
-      border: none;
-      font-weight: bold;
-      cursor: pointer;
-      border-radius: 4px;
-    }
-
-    .tracking button:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    #tracking-message {
-      margin-top: 18px;
-      color: var(--gold);
-      line-height: 1.8;
-      overflow-wrap: anywhere;
-    }
-
-    .section {
-      padding: 65px 7%;
-      text-align: center;
-    }
-
-    .section-title {
-      font-size: 34px;
-      margin-bottom: 15px;
-    }
-
-    .section-title span {
-      color: var(--gold);
-    }
-
-    .subtitle {
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 40px;
-    }
-
-    .services {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-    }
-
-    .service {
-      background: #151515;
-      border: 1px solid #302819;
-      padding: 32px 22px;
-      border-radius: 7px;
-    }
-
-    .service .symbol {
-      color: var(--gold);
-      font-size: 35px;
-      margin-bottom: 18px;
-    }
-
-    .service h3 {
-      margin-bottom: 14px;
-      color: var(--gold);
-    }
-
-    .service p {
-      color: #aaa;
-      line-height: 1.7;
-      font-size: 14px;
-    }
-
-    .about {
-      background: #121212;
-      padding: 75px 7%;
-      text-align: center;
-    }
-
-    .about p {
-      color: #bbb;
-      max-width: 750px;
-      margin: 20px auto 0;
-      line-height: 1.9;
-    }
-
-    footer {
-      background: #050505;
-      border-top: 1px solid #302819;
-      padding: 35px 7%;
-      text-align: center;
-    }
-
-    footer .logo {
-      margin-bottom: 15px;
-    }
-
-    footer p {
-      color: #888;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    @media(max-width: 600px) {
-      header {
-        justify-content: center;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 15px;
-      }
-
-      .hero {
-        padding: 75px 6%;
-      }
-
-      .tracking {
-        margin: -35px 15px 45px;
-        padding: 25px 18px;
-      }
-
-      .tracking form {
-        flex-direction: column;
-      }
-
-      .tracking button {
-        width: 100%;
-      }
-    }
-  </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">SWIFTLOGISTIC</div>
+<div class="topbar">
+  <div class="wrap">
+    <span>International Parcel Delivery</span>
+    <span>WhatsApp: +44 7490 346145</span>
+  </div>
+</div>
 
-  <nav>
+<header>
+<nav class="wrap">
+  <a class="brand" href="#home">SWIFT<span>LOGISTIC</span></a>
+  <div class="navlinks">
     <a href="#home">Home</a>
     <a href="#services">Services</a>
     <a href="#tracking">Track Parcel</a>
-    <a href="#about">About Us</a>
+    <a href="#about">About</a>
     <a href="#contact">Contact</a>
-    <a href="admin.html">Staff Login</a>
-  </nav>
+    <a href="#staff">Staff Login</a>
+  </div>
+  <a class="btn" href="#contact">Contact Us</a>
+</nav>
 </header>
 
+<main>
+
 <section class="hero" id="home">
-  <div class="hero-content">
-    <div class="tag">GLOBAL SHIPPING SOLUTIONS</div>
-
-    <h1>
-      Delivering Your World,
-      <span>One Parcel at a Time.</span>
-    </h1>
-
-    <p>
-      Welcome to Swiftlogistic. Your trusted partner for
-      international shipping, parcel transportation and
-      reliable delivery solutions.
-    </p>
-
-    <a href="#tracking" class="button">TRACK YOUR PARCEL</a>
+<div class="wrap hero-grid">
+  <div>
+    <p>YOUR DELIVERY PARTNER</p>
+    <h1>Fast, Safe and Reliable Delivery.</h1>
+    <p>Swiftlogistic helps customers follow shipment progress and make international delivery enquiries.</p>
+    <a class="btn" href="#tracking">Track Your Parcel</a>
   </div>
-</section>
-
-<section class="tracking" id="tracking">
-  <h2>Track Your Shipment</h2>
-
-  <p>Enter your tracking number to check your shipment.</p>
-
-  <form id="tracking-form">
-    <input
-      type="text"
-      id="tracking-number"
-      placeholder="Enter your tracking number"
-      required
-    >
-
-    <button type="submit" id="track-button">TRACK NOW</button>
-  </form>
-
-  <div id="tracking-message" aria-live="polite"></div>
+  <div class="hero-card">
+    <strong>Across Borders. With Care.</strong>
+    <p>Shipment progress and delivery support in one place.</p>
+    <p>📦 Parcel Delivery</p>
+    <p>🌍 International Shipping</p>
+    <p>✈ Delivery Support</p>
+  </div>
+</div>
 </section>
 
 <section class="section" id="services">
-  <h2 class="section-title">Our <span>Services</span></h2>
-
-  <p class="subtitle">
-    Professional shipping solutions designed around your needs.
-  </p>
-
-  <div class="services">
-
-    <div class="service">
-      <div class="symbol">✈</div>
-      <h3>Air Freight</h3>
-      <p>International air transportation for fast and reliable parcel delivery.</p>
-    </div>
-
-    <div class="service">
-      <div class="symbol">🚢</div>
-      <h3>Sea Freight</h3>
-      <p>Shipping solutions for large cargo and international shipments.</p>
-    </div>
-
-    <div class="service">
-      <div class="symbol">📦</div>
-      <h3>Parcel Delivery</h3>
-      <p>Reliable parcel handling and delivery services for customers worldwide.</p>
-    </div>
-
-    <div class="service">
-      <div class="symbol">🌍</div>
-      <h3>Global Logistics</h3>
-      <p>International logistics support for shipments across borders.</p>
-    </div>
-
+<div class="wrap">
+  <div class="heading">
+    <h2>Our Services</h2>
+    <p>Delivery support for your shipping requirements.</p>
   </div>
+  <div class="cards">
+    <div class="card">
+      <h3>📦 Parcel Delivery</h3>
+      <p>Contact us about sending parcels and packages.</p>
+    </div>
+    <div class="card">
+      <h3>🌍 International Shipping</h3>
+      <p>Ask about international delivery arrangements.</p>
+    </div>
+    <div class="card">
+      <h3>🤝 Customer Support</h3>
+      <p>Get assistance with shipment enquiries and tracking references.</p>
+    </div>
+  </div>
+</div>
 </section>
 
-<section class="about" id="about">
-  <h2 class="section-title">About <span>Swiftlogistic</span></h2>
-
-  <p>
-    Swiftlogistic is dedicated to providing dependable
-    shipping and logistics solutions. Our goal is to make
-    international parcel transportation simple, secure
-    and convenient for every customer.
-  </p>
+<section class="section alt" id="about">
+<div class="wrap">
+  <div class="heading">
+    <h2>About Swiftlogistic</h2>
+    <p>We aim to make delivery enquiries and shipment updates straightforward for our customers.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>1. Submit Details</h3><p>Provide your shipment information.</p></div>
+    <div class="card"><h3>2. Follow Progress</h3><p>Use your tracking reference to check recorded updates.</p></div>
+    <div class="card"><h3>3. Get Support</h3><p>Contact our team with questions about your shipment.</p></div>
+  </div>
+</div>
 </section>
 
-<footer id="contact">
-  <div class="logo">SWIFTLOGISTIC</div>
-  <p>International Shipping & Logistics</p>
-  <p>Contact: Add your official company email and phone number</p>
-  <p>© 2026 Swiftlogistic. All Rights Reserved.</p>
+<section class="section alt" id="tracking">
+<div class="wrap">
+  <div class="heading">
+    <h2>Track Your Parcel</h2>
+    <p>Enter your shipment tracking number below.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Shipment Tracking</h3>
+    <form id="trackingForm" class="track-form">
+      <input id="trackingNumber" required maxlength="80"
+        placeholder="Enter tracking number">
+      <button class="btn" type="submit">Track Parcel</button>
+    </form>
+
+    <div id="trackingMessage" class="message">
+      Enter your tracking number to check shipment progress.
+    </div>
+
+    <div id="trackingResult"></div>
+
+    <p style="font-size:12px;color:#647789">
+      For privacy, public tracking shows shipment progress only.
+      Private sender and receiver contact details should be shared
+      through a verified customer channel.
+    </p>
+  </div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="wrap">
+  <div class="heading">
+    <h2>Contact Us</h2>
+    <p>Send us your delivery enquiry.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-box">
+      <h3>Swiftlogistic Support</h3>
+      <p>WhatsApp: <a href="https://wa.me/447490346145">+44 7490 346145</a></p>
+      <p>International delivery enquiries</p>
+    </div>
+    <form class="panel" id="contactForm">
+      <div class="field">
+        <label for="contactName">Your Name</label>
+        <input id="contactName" required>
+      </div>
+      <div class="field">
+        <label for="contactEmail">Email Address</label>
+        <input id="contactEmail" type="email" required>
+      </div>
+      <div class="field">
+        <label for="contactText">Message</label>
+        <textarea id="contactText" required></textarea>
+      </div>
+      <button class="btn" type="submit">Prepare Enquiry</button>
+    </form>
+  </div>
+</div>
+</section>
+
+<section class="section alt" id="staff">
+<div class="wrap">
+  <div class="heading">
+    <h2>Staff Login</h2>
+    <p>Administrator access to shipment management.</p>
+  </div>
+  <div class="panel">
+    <h3>Administrator Sign In</h3>
+    <form id="loginForm">
+      <div class="field">
+        <label for="staffEmail">Email Address</label>
+        <input id="staffEmail" type="email" required>
+      </div>
+      <div class="field">
+        <label for="staffPassword">Password</label>
+        <input id="staffPassword" type="password" required>
+      </div>
+      <button class="btn" type="submit">Sign In</button>
+    </form>
+    <div id="loginMessage" class="message"></div>
+    <p style="font-size:13px">
+      Shipment administration is available through the secure
+      administrator dashboard.
+    </p>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+  <span>© <span id="year"></span> Swiftlogistic. All rights reserved.</span>
+  <span>International Parcel Delivery</span>
+</div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
+<a class="whatsapp" href="https://wa.me/447490346145" target="_blank" rel="noopener">WhatsApp</a>
 
 <script>
-  const trackingForm = document.getElementById("tracking-form");
-  const trackingInput = document.getElementById("tracking-number");
-  const trackingMessage = document.getElementById("tracking-message");
-  const trackButton = document.getElementById("track-button");
+'use strict';
 
-  function escapeHTML(value) {
-    return String(value ?? "Not available").replace(/[&<>"']/g, function(char) {
-      return {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[char];
-    });
+const SUPABASE_URL = 'https://scdfhbrnqcstyptufgka.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_nqFcmaXknHRWxyqvUGf3cg_zkAVBhoQ';
+
+const $ = id => document.getElementById(id);
+
+$('year').textContent = new Date().getFullYear();
+
+let db = null;
+
+if (window.supabase) {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+} else {
+  $('trackingMessage').textContent =
+    'Tracking service could not load. Please refresh the page.';
+}
+
+$('trackingForm').addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const number = $('trackingNumber').value.trim().toUpperCase();
+  const message = $('trackingMessage');
+  const result = $('trackingResult');
+  const button = event.submitter;
+
+  result.replaceChildren();
+
+  if (!db) {
+    message.textContent = 'Tracking service is unavailable.';
+    return;
   }
 
-  trackingForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
+  button.disabled = true;
+  message.textContent = 'Searching shipment records...';
 
-    const trackingNumber = trackingInput.value.trim();
+  try {
+    const { data, error } = await db.rpc('track_parcel', {
+      p_tracking_number: number
+    });
 
-    if (!trackingNumber) return;
+    if (error) throw error;
 
-    trackButton.disabled = true;
-    trackingMessage.textContent = "Searching for your shipment...";
-
-    try {
-      if (typeof supabaseClient === "undefined") {
-        throw new Error("Database connection is not available.");
-      }
-
-      const { data, error } = await supabaseClient.rpc(
-        "track_shipment",
-        { p_tracking_number: trackingNumber }
-      );
-
-      if (error) throw error;
-
-      const parcel = Array.isArray(data) ? data[0] : data;
-
-      if (!parcel || !parcel.tracking_number) {
-        trackingMessage.textContent =
-          "No shipment found. Please check your tracking number.";
-        return;
-      }
-
-      let html = `
-        <div style="background:#090909;padding:20px;margin-top:20px;border:1px solid #d6ad55;border-radius:6px;text-align:left;">
-          <h3 style="color:#d6ad55;margin-bottom:15px;">Shipment Details</h3>
-          <p><strong>Tracking Number:</strong> ${escapeHTML(parcel.tracking_number)}</p>
-          <p><strong>Status:</strong> ${escapeHTML(parcel.status)}</p>
-          <p><strong>Origin:</strong> ${escapeHTML(parcel.origin)}</p>
-          <p><strong>Destination:</strong> ${escapeHTML(parcel.destination)}</p>
-          <p><strong>Current Location:</strong> ${escapeHTML(parcel.current_location)}</p>
-          <h3 style="color:#d6ad55;margin:20px 0 10px;">Tracking History</h3>
-      `;
-
-      const events = Array.isArray(parcel.events) ? parcel.events : [];
-
-      if (events.length > 0) {
-        events.forEach(function(item) {
-          html += `
-            <div style="border-top:1px solid #444;padding:12px 0;">
-              <strong style="color:#d6ad55;">${escapeHTML(item.status)}</strong>
-              <p>${escapeHTML(item.location)}</p>
-              <p>${escapeHTML(item.description)}</p>
-              <small>${escapeHTML(item.created_at)}</small>
-            </div>
-          `;
-        });
-      } else {
-        html += "<p>No tracking updates yet.</p>";
-      }
-
-      html += "</div>";
-      trackingMessage.innerHTML = html;
-
-    } catch (error) {
-      console.error("Tracking error:", error);
-      trackingMessage.textContent =
-        "Unable to retrieve shipment. Please try again later.";
-    } finally {
-      trackButton.disabled = false;
+    if (!data) {
+      message.textContent = 'No shipment was found. Please check your tracking number.';
+      message.className = 'message error';
+      return;
     }
-  });
+
+    message.textContent = 'Shipment record found.';
+    message.className = 'message success';
+
+    const card = document.createElement('div');
+    card.className = 'result-card';
+
+    const title = document.createElement('h3');
+    title.textContent = 'Shipment ' + (data.tracking_number || number);
+    card.appendChild(title);
+
+    const grid = document.createElement('div');
+    grid.className = 'result-grid';
+
+    function addItem(label, value) {
+      const item = document.createElement('div');
+      item.className = 'result-item';
+
+      const small = document.createElement('small');
+      small.textContent = label;
+
+      const strong = document.createElement('strong');
+      strong.textContent = value || 'Not provided';
+
+      item.append(small, strong);
+      grid.appendChild(item);
+    }
+
+    addItem('Status', data.status);
+    addItem('Current Location', data.current_location);
+    addItem('Origin', data.origin);
+    addItem('Destination', data.destination);
+    addItem('Expected Delivery', data.estimated_delivery);
+
+    card.appendChild(grid);
+
+    const historyTitle = document.createElement('h3');
+    historyTitle.textContent = 'Shipment History';
+    card.appendChild(historyTitle);
+
+    const timeline = document.createElement('div');
+    timeline.className = 'timeline';
+
+    const events = Array.isArray(data.events) ? data.events : [];
+
+    if (events.length === 0) {
+      const empty = document.createElement('p');
+      empty.textContent = 'No shipment history has been recorded yet.';
+      timeline.appendChild(empty);
+    }
+
+    events.forEach(item => {
+      const entry = document.createElement('div');
+      entry.className = 'timeline-item';
+
+      const status = document.createElement('strong');
+      status.textContent = item.status || 'Shipment update';
+
+      const location = document.createElement('div');
+      location.textContent = item.location || '';
+
+      const description = document.createElement('div');
+      description.textContent = item.description || '';
+
+      const date = document.createElement('small');
+      date.textContent = item.created_at
+        ? new Date(item.created_at).toLocaleString()
+        : '';
+
+      entry.append(status, location, description, date);
+      timeline.appendChild(entry);
+    });
+
+    card.appendChild(timeline);
+    result.appendChild(card);
+
+  } catch (error) {
+    console.error(error);
+    message.textContent =
+      'Tracking error: ' + (error.message || 'Please try again.');
+    message.className = 'message error';
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$('contactForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  const text =
+    'Swiftlogistic Enquiry\n' +
+    'Name: ' + $('contactName').value.trim() + '\n' +
+    'Email: ' + $('contactEmail').value.trim() + '\n' +
+    'Message: ' + $('contactText').value.trim();
+
+  window.open(
+    'https://wa.me/447490346145?text=' + encodeURIComponent(text),
+    '_blank',
+    'noopener'
+  );
+});
+
+$('loginForm').addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const message = $('loginMessage');
+
+  if (!db) {
+    message.textContent = 'Login service is unavailable.';
+    return;
+  }
+
+  try {
+    const { error } = await db.auth.signInWithPassword({
+      email: $('staffEmail').value.trim(),
+      password: $('staffPassword').value
+    });
+
+    if (error) throw error;
+
+    message.textContent =
+      'Sign-in successful. Open your administrator dashboard to manage shipments.';
+    message.className = 'message success';
+
+  } catch (error) {
+    message.textContent =
+      'Sign-in failed: ' + (error.message || 'Please check your details.');
+    message.className = 'message error';
+  }
+});
 </script>
 
 </body>
