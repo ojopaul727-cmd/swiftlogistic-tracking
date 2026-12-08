@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Swiftlogistic international parcel tracking and delivery enquiries">
-<meta name="theme-color" content="#102d46">
 <title>Swiftlogistic | International Shipping</title>
 <style>
 :root{--navy:#102d46;--blue:#1769aa;--gold:#f3ad35;--light:#f2f7fb;--border:#dce6ee;--muted:#647789}
@@ -35,21 +34,20 @@ nav{min-height:70px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card,.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:24px}
 .card h3,.panel h3{color:var(--navy)}
-.panel{max-width:850px;margin:auto;box-shadow:0 10px 30px #102d4610}
-.field{margin-bottom:15px}
-.field label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}
-.field input,.field textarea{width:100%;padding:12px;border:1px solid #ccd9e3;border-radius:7px;font:inherit}
-.field textarea{min-height:90px}
+.panel{max-width:900px;margin:auto;box-shadow:0 10px 30px #102d4610}
 .track-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
 .track-form input{min-width:0;padding:13px;border:1px solid var(--border);border-radius:7px}
 .message{margin-top:15px;padding:12px;border-radius:7px;background:#edf5fb;color:var(--navy);overflow-wrap:anywhere}
 .message.error{background:#fff0ef;color:#a3261d}
 .message.success{background:#eaf7ef;color:#17623e}
 .result-card{border:1px solid var(--border);border-radius:10px;padding:20px;margin-top:20px}
+.result-card h3{color:var(--navy)}
+.result-section{margin-top:24px}
+.result-section h4{border-bottom:2px solid var(--gold);padding-bottom:7px;color:var(--navy)}
 .result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .result-item{background:var(--light);border-radius:7px;padding:12px;overflow-wrap:anywhere}
 .result-item small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase}
-.result-item strong{font-size:14px;overflow-wrap:anywhere}
+.result-item strong{font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
 .timeline{border-left:2px solid #38bdf8;margin:20px 0 0 8px;padding-left:20px}
 .timeline-item{position:relative;padding-bottom:17px}
 .timeline-item:before{content:"";position:absolute;left:-26px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
@@ -58,6 +56,10 @@ nav{min-height:70px}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .contact-box{background:var(--navy);color:white;padding:25px;border-radius:12px}
 .contact-box a{color:#a9ddff}
+.field{margin-bottom:15px}
+.field label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:12px;border:1px solid #ccd9e3;border-radius:7px;font:inherit}
+.field textarea{min-height:90px}
 footer{background:#0b2235;color:white;padding:25px 0;font-size:13px}
 .whatsapp{position:fixed;right:18px;bottom:18px;background:#20b65a;color:white;padding:13px 18px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:10}
 @media(max-width:760px){.navlinks{display:none}.hero-grid,.contact-grid,.cards{grid-template-columns:1fr}.track-form{grid-template-columns:1fr}.result-grid{grid-template-columns:1fr}.section{padding:45px 0}}
@@ -114,7 +116,7 @@ footer{background:#0b2235;color:white;padding:25px 0;font-size:13px}
 </div></section>
 
 <section class="section alt" id="tracking"><div class="wrap">
-<div class="heading"><h2>Track Your Parcel</h2><p>Enter your tracking number and receiver phone verification details.</p></div>
+<div class="heading"><h2>Track Your Parcel</h2><p>Enter your tracking number and the last four digits of the receiver's phone.</p></div>
 <div class="panel">
 <h3>Shipment Tracking</h3>
 <form id="trackingForm" class="track-form">
@@ -122,9 +124,8 @@ footer{background:#0b2235;color:white;padding:25px 0;font-size:13px}
 <input id="phoneLast4" required inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Last 4 digits of receiver phone">
 <button class="btn" id="trackButton" type="submit">Track Parcel</button>
 </form>
-<div id="trackingMessage" class="message">Enter your tracking details to check shipment progress.</div>
+<div id="trackingMessage" class="message">Enter your tracking details to check shipment information.</div>
 <div id="trackingResult"></div>
-<p style="font-size:12px;color:#647789">For privacy, tracking requires the receiver phone verification. Sender and receiver contact details are not displayed publicly.</p>
 </div>
 </div></section>
 
@@ -176,6 +177,37 @@ if (window.supabase) {
   db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 }
 
+function addSection(parent, title, fields) {
+  const section = document.createElement('div');
+  section.className = 'result-section';
+
+  const heading = document.createElement('h4');
+  heading.textContent = title;
+  section.appendChild(heading);
+
+  const grid = document.createElement('div');
+  grid.className = 'result-grid';
+
+  fields.forEach(([label, value]) => {
+    const item = document.createElement('div');
+    item.className = 'result-item';
+
+    const small = document.createElement('small');
+    small.textContent = label;
+
+    const strong = document.createElement('strong');
+    strong.textContent = value === null || value === undefined || value === ''
+      ? 'Not provided'
+      : String(value);
+
+    item.append(small, strong);
+    grid.appendChild(item);
+  });
+
+  section.appendChild(grid);
+  parent.appendChild(section);
+}
+
 $('trackingForm').addEventListener('submit', async function(event) {
   event.preventDefault();
 
@@ -194,7 +226,7 @@ $('trackingForm').addEventListener('submit', async function(event) {
   }
 
   if (!/^\d{4}$/.test(phoneLast4)) {
-    message.textContent = 'Please enter exactly four digits from the receiver phone number.';
+    message.textContent = 'Enter exactly four digits from the receiver phone number.';
     message.className = 'message error';
     return;
   }
@@ -212,13 +244,10 @@ $('trackingForm').addEventListener('submit', async function(event) {
     if (error) throw error;
 
     if (!data) {
-      message.textContent = 'No matching shipment was found. Check the tracking number and receiver phone digits.';
+      message.textContent = 'No matching shipment was found. Check your tracking number and phone digits.';
       message.className = 'message error';
       return;
     }
-
-    message.textContent = 'Shipment record found.';
-    message.className = 'message success';
 
     const card = document.createElement('div');
     card.className = 'result-card';
@@ -227,45 +256,55 @@ $('trackingForm').addEventListener('submit', async function(event) {
     title.textContent = 'Shipment ' + (data.tracking_number || number);
     card.appendChild(title);
 
-    const grid = document.createElement('div');
-    grid.className = 'result-grid';
+    addSection(card, 'Shipment Details', [
+      ['Tracking Number', data.tracking_number],
+      ['Shipment Status', data.status],
+      ['Origin', data.origin],
+      ['Destination', data.destination],
+      ['Current Location', data.current_location],
+      ['Estimated Delivery', data.estimated_delivery]
+    ]);
 
-    function addItem(label, value) {
-      const item = document.createElement('div');
-      item.className = 'result-item';
-      const small = document.createElement('small');
-      small.textContent = label;
-      const strong = document.createElement('strong');
-      strong.textContent = value === null || value === undefined || value === '' ? 'Not provided' : String(value);
-      item.append(small, strong);
-      grid.appendChild(item);
-    }
+    addSection(card, 'Sender Information', [
+      ['Sender Full Name', data.sender_name],
+      ['Sender Phone', data.sender_phone],
+      ['Sender Address', data.sender_address]
+    ]);
 
-    addItem('Status', data.status);
-    addItem('Current Location', data.current_location);
-    addItem('Origin', data.origin);
-    addItem('Destination', data.destination);
-    addItem('Expected Delivery', data.estimated_delivery);
+    addSection(card, 'Receiver Information', [
+      ['Receiver Full Name', data.receiver_name],
+      ['Receiver Email', data.receiver_email],
+      ['Receiver Phone', data.receiver_phone],
+      ['Receiver Address', data.receiver_address]
+    ]);
 
-    if (data.amount_due !== null && data.amount_due !== undefined && data.amount_due !== '') {
-      addItem('Recorded Amount Due (USD)', 'USD $' + Number(data.amount_due).toFixed(2));
-    } else {
-      addItem('Recorded Amount Due (USD)', 'No amount recorded');
-    }
+    addSection(card, 'Package Information', [
+      ['Package Contents', data.package_description],
+      ['Package Type', data.package_type],
+      ['Package Quantity', data.package_quantity],
+      ['Declared Value (USD)', data.declared_value],
+      ['Handling Instructions', data.handling_instructions]
+    ]);
 
-    card.appendChild(grid);
+    addSection(card, 'Payment Information', [
+      ['Actual Amount Due (USD)', data.amount_due === null || data.amount_due === undefined ? 'No amount recorded' : 'USD $' + Number(data.amount_due).toFixed(2)],
+      ['Charge Reason', data.charge_reason],
+      ['Invoice Reference', data.invoice_reference],
+      ['Payment Status', data.payment_status]
+    ]);
 
     const note = document.createElement('p');
-    note.style.cssText = 'font-size:12px;color:#647789';
-    note.textContent = 'Any listed charge should be checked against an authentic carrier invoice or customs assessment before payment. This tracking display alone does not establish that a charge is legally owed.';
+    note.style.cssText = 'font-size:12px;color:#647789;margin-top:15px';
+    note.textContent = 'Please verify any listed charge against an authentic carrier invoice or customs assessment before making payment.';
     card.appendChild(note);
 
     const historyTitle = document.createElement('h3');
-    historyTitle.textContent = 'Shipment History';
+    historyTitle.textContent = 'Complete Shipment History';
     card.appendChild(historyTitle);
 
     const timeline = document.createElement('div');
     timeline.className = 'timeline';
+
     const events = Array.isArray(data.events) ? data.events : [];
 
     if (!events.length) {
@@ -296,6 +335,9 @@ $('trackingForm').addEventListener('submit', async function(event) {
 
     card.appendChild(timeline);
     result.appendChild(card);
+
+    message.textContent = 'Shipment record found. Full shipment details are displayed below.';
+    message.className = 'message success';
 
   } catch (error) {
     console.error('Tracking request failed:', error);
