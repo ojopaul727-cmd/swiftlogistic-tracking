@@ -12,9 +12,10 @@ body{background:#090909;color:white}
 :root{--gold:#d6ad55}
 header{padding:22px 6%;background:#151515;border-bottom:1px solid #44351d}
 .logo{color:var(--gold);font-size:24px;font-weight:bold}
-.container{max-width:1100px;margin:35px auto;padding:20px}
+.container{max-width:1200px;margin:35px auto;padding:20px}
 .panel{background:#151515;border:1px solid #44351d;padding:25px;border-radius:9px;margin-bottom:25px}
 h2,h3{color:var(--gold);margin-bottom:18px}
+h3{margin-top:22px}
 label{display:block;margin-top:8px;font-size:14px}
 input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;background:#080808;color:white;border:1px solid #55482f;border-radius:4px}
 button{padding:13px 20px;background:var(--gold);color:#090909;border:0;border-radius:4px;font-weight:bold;cursor:pointer}
@@ -22,9 +23,9 @@ button:disabled{opacity:.5}
 .logout{float:right}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .hidden{display:none!important}
-.message{margin:15px 0;color:var(--gold);line-height:1.6}
+.message{margin:15px 0;color:var(--gold);line-height:1.6;overflow-wrap:anywhere}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:900px}
+table{width:100%;border-collapse:collapse;min-width:1200px}
 th,td{padding:12px;border-bottom:1px solid #403723;text-align:left;font-size:13px}
 th{color:var(--gold)}
 .small{font-size:12px;color:#aaa;margin-top:8px}
@@ -33,7 +34,6 @@ th{color:var(--gold)}
 </head>
 
 <body>
-
 <header>
 <span class="logo">SWIFTLOGISTIC</span>
 <button id="logout" class="logout hidden">Sign Out</button>
@@ -56,7 +56,6 @@ th{color:var(--gold)}
 </section>
 
 <section id="dashboard" class="hidden">
-
 <h2>Shipment Management Dashboard</h2>
 
 <div class="panel">
@@ -100,6 +99,38 @@ th{color:var(--gold)}
 </div>
 </div>
 
+<h3>Package Contents</h3>
+<div class="grid">
+<div>
+<label>Package Description / Contents</label>
+<textarea id="package-description" rows="3" placeholder="Example: 2 pairs of shoes, 3 shirts and 1 wristwatch" required></textarea>
+</div>
+<div>
+<label>Quantity of Items</label>
+<input id="package-quantity" type="number" min="1" step="1" value="1" required>
+</div>
+<div>
+<label>Package Type</label>
+<select id="package-type" required>
+<option value="">Select package type</option>
+<option value="Box">Box</option>
+<option value="Envelope">Envelope</option>
+<option value="Parcel">Parcel</option>
+<option value="Suitcase">Suitcase</option>
+<option value="Crate">Crate</option>
+<option value="Other">Other</option>
+</select>
+</div>
+<div>
+<label>Declared Value (optional)</label>
+<input id="declared-value" type="number" min="0" step="0.01" placeholder="Example: 250.00">
+</div>
+<div>
+<label>Special Handling Instructions (optional)</label>
+<textarea id="handling-instructions" rows="3" placeholder="Example: Fragile, handle with care"></textarea>
+</div>
+</div>
+
 <h3>Shipment Details</h3>
 <div class="grid">
 <div>
@@ -130,7 +161,6 @@ th{color:var(--gold)}
 <h3>Update Shipment Tracking</h3>
 
 <form id="update-form">
-
 <label>Tracking Number</label>
 <input id="update-tracking" required>
 
@@ -169,6 +199,10 @@ th{color:var(--gold)}
 <th>Sender Phone</th>
 <th>Receiver</th>
 <th>Receiver Phone</th>
+<th>Package Contents</th>
+<th>Quantity</th>
+<th>Package Type</th>
+<th>Declared Value</th>
 <th>Destination</th>
 <th>Location</th>
 <th>Status</th>
@@ -178,7 +212,6 @@ th{color:var(--gold)}
 <tbody id="parcel-list"></tbody>
 </table>
 </div>
-
 <div id="list-message" class="small"></div>
 </div>
 
@@ -250,6 +283,17 @@ document.getElementById("parcel-form").addEventListener("submit", async (e) => {
   message("create-message", "Registering shipment...");
 
   try {
+    const quantity = Number(document.getElementById("package-quantity").value);
+    const valueText = document.getElementById("declared-value").value.trim();
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      throw new Error("Enter a valid package quantity.");
+    }
+
+    if (valueText !== "" && (!Number.isFinite(Number(valueText)) || Number(valueText) < 0)) {
+      throw new Error("Enter a valid declared value.");
+    }
+
     const parcel = {
       sender_name: document.getElementById("sender-name").value.trim(),
       sender_phone: document.getElementById("sender-phone").value.trim(),
@@ -258,6 +302,11 @@ document.getElementById("parcel-form").addEventListener("submit", async (e) => {
       receiver_email: document.getElementById("receiver-email").value.trim(),
       receiver_phone: document.getElementById("receiver-phone").value.trim(),
       receiver_address: document.getElementById("receiver-address").value.trim(),
+      package_description: document.getElementById("package-description").value.trim(),
+      package_quantity: quantity,
+      package_type: document.getElementById("package-type").value,
+      declared_value: valueText === "" ? null : Number(valueText),
+      handling_instructions: document.getElementById("handling-instructions").value.trim() || null,
       origin: document.getElementById("origin").value.trim(),
       destination: document.getElementById("destination").value.trim(),
       current_location: document.getElementById("location").value.trim(),
@@ -284,7 +333,7 @@ document.getElementById("parcel-form").addEventListener("submit", async (e) => {
 
     if (eventError) {
       message("create-message",
-        "Shipment created, but the tracking history could not be saved: " + eventError.message);
+        "Shipment created, but tracking history could not be saved: " + eventError.message);
       return;
     }
 
@@ -342,7 +391,7 @@ async function loadParcels() {
 
   const {data, error} = await supabaseClient
     .from("parcels")
-    .select("tracking_number,sender_name,sender_phone,receiver_name,receiver_phone,destination,current_location,status,estimated_delivery")
+    .select("tracking_number,sender_name,sender_phone,receiver_name,receiver_phone,package_description,package_quantity,package_type,declared_value,destination,current_location,status,estimated_delivery")
     .order("created_at", {ascending: false});
 
   if (error) {
@@ -361,13 +410,17 @@ async function loadParcels() {
       parcel.sender_phone,
       parcel.receiver_name,
       parcel.receiver_phone,
+      parcel.package_description,
+      parcel.package_quantity,
+      parcel.package_type,
+      parcel.declared_value,
       parcel.destination,
       parcel.current_location,
       parcel.status,
       parcel.estimated_delivery
     ].forEach(value => {
       const cell = document.createElement("td");
-      cell.textContent = value || "-";
+      cell.textContent = value ?? "-";
       row.appendChild(cell);
     });
 
