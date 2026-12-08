@@ -14,19 +14,19 @@ header{padding:22px 6%;background:#151515;border-bottom:1px solid #44351d}
 .logo{color:var(--gold);font-size:24px;font-weight:bold}
 .container{max-width:1100px;margin:35px auto;padding:20px}
 .panel{background:#151515;border:1px solid #44351d;padding:25px;border-radius:9px;margin-bottom:25px}
-h2{color:var(--gold);margin-bottom:20px}
-h3{color:var(--gold);margin-bottom:15px}
-input,select,textarea{width:100%;padding:13px;margin:8px 0 16px;background:#080808;color:white;border:1px solid #55482f;border-radius:4px}
+h2,h3{color:var(--gold);margin-bottom:18px}
+label{display:block;margin-top:8px;font-size:14px}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;background:#080808;color:white;border:1px solid #55482f;border-radius:4px}
 button{padding:13px 20px;background:var(--gold);color:#090909;border:0;border-radius:4px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
+button:disabled{opacity:.5}
 .logout{float:right}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .hidden{display:none!important}
-#message{margin:15px 0;color:var(--gold);line-height:1.6}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:13px;border-bottom:1px solid #403723;text-align:left;font-size:13px}
-th{color:var(--gold)}
+.message{margin:15px 0;color:var(--gold);line-height:1.6}
 .table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{padding:12px;border-bottom:1px solid #403723;text-align:left;font-size:13px}
+th{color:var(--gold)}
 .small{font-size:12px;color:#aaa;margin-top:8px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.container{padding:12px}.panel{padding:17px}}
 </style>
@@ -35,145 +35,165 @@ th{color:var(--gold)}
 <body>
 
 <header>
-  <span class="logo">SWIFTLOGISTIC</span>
-  <button id="logout" class="logout hidden">Sign Out</button>
+<span class="logo">SWIFTLOGISTIC</span>
+<button id="logout" class="logout hidden">Sign Out</button>
 </header>
 
 <div class="container">
 
-  <section class="panel" id="login-panel">
-    <h2>Administrator Login</h2>
-    <p class="small">Authorized Swiftlogistic staff only.</p>
+<section class="panel" id="login-panel">
+<h2>Administrator Login</h2>
+<p class="small">Authorized staff only.</p>
 
-    <label>Email address</label>
-    <input type="email" id="email" placeholder="Admin email">
+<label>Email Address</label>
+<input type="email" id="email" required>
 
-    <label>Password</label>
-    <input type="password" id="password" placeholder="Admin password">
+<label>Password</label>
+<input type="password" id="password" required>
 
-    <button id="login-btn">Sign In</button>
-    <div id="login-message"></div>
-  </section>
+<button id="login-btn">Sign In</button>
+<div id="login-message" class="message"></div>
+</section>
 
-  <section id="dashboard" class="hidden">
+<section id="dashboard" class="hidden">
 
-    <h2>Shipment Management Dashboard</h2>
+<h2>Shipment Management Dashboard</h2>
 
-    <div class="panel">
-      <h3>Register New Shipment</h3>
+<div class="panel">
+<h3>Register New Shipment</h3>
 
-      <form id="parcel-form">
+<form id="parcel-form">
 
-        <div class="grid">
-          <div>
-            <label>Customer Name</label>
-            <input id="customer" required>
-          </div>
-          <div>
-            <label>Customer Email</label>
-            <input id="customer-email" type="email">
-          </div>
-          <div>
-            <label>Customer Phone</label>
-            <input id="phone">
-          </div>
-          <div>
-            <label>Origin Country / City</label>
-            <input id="origin" required>
-          </div>
-          <div>
-            <label>Destination Country / City</label>
-            <input id="destination" required>
-          </div>
-          <div>
-            <label>Sender Address</label>
-            <input id="sender">
-          </div>
-          <div>
-            <label>Receiver Address</label>
-            <input id="receiver">
-          </div>
-        </div>
+<h3>Sender Details</h3>
+<div class="grid">
+<div>
+<label>Sender Full Name</label>
+<input id="sender-name" required>
+</div>
+<div>
+<label>Sender Phone Number</label>
+<input id="sender-phone" required>
+</div>
+<div>
+<label>Sender Address</label>
+<input id="sender-address" required>
+</div>
+</div>
 
-        <button type="submit" id="create-btn">Register Shipment</button>
-      </form>
+<h3>Receiver Details</h3>
+<div class="grid">
+<div>
+<label>Receiver Full Name</label>
+<input id="receiver-name" required>
+</div>
+<div>
+<label>Receiver Email</label>
+<input id="receiver-email" type="email" required>
+</div>
+<div>
+<label>Receiver Phone Number</label>
+<input id="receiver-phone" required>
+</div>
+<div>
+<label>Receiver Address</label>
+<input id="receiver-address" required>
+</div>
+</div>
 
-      <div id="create-message"></div>
-    </div>
+<h3>Shipment Details</h3>
+<div class="grid">
+<div>
+<label>Origin Country / City</label>
+<input id="origin" required>
+</div>
+<div>
+<label>Destination Country / City</label>
+<input id="destination" required>
+</div>
+<div>
+<label>Current Location</label>
+<input id="location" required>
+</div>
+<div>
+<label>Expected Delivery Date</label>
+<input id="delivery-date" type="date" required>
+</div>
+</div>
 
-    <div class="panel">
-      <h3>Update Shipment Location</h3>
+<button type="submit" id="create-btn">Register Shipment</button>
+</form>
 
-      <form id="update-form">
+<div id="create-message" class="message"></div>
+</div>
 
-        <label>Tracking Number</label>
-        <input id="update-tracking" required placeholder="Enter tracking number">
+<div class="panel">
+<h3>Update Shipment Tracking</h3>
 
-        <label>Current Location</label>
-        <input id="location" required placeholder="Enter actual parcel location">
+<form id="update-form">
 
-        <label>Shipment Status</label>
-        <select id="status">
-          <option>Shipment Registered</option>
-          <option>Parcel Collected</option>
-          <option>Processing at Warehouse</option>
-          <option>In Transit</option>
-          <option>Arrived in Destination Country</option>
-          <option>Out for Delivery</option>
-          <option>Delivered Successfully</option>
-        </select>
+<label>Tracking Number</label>
+<input id="update-tracking" required>
 
-        <label>Update Description</label>
-        <textarea id="description" rows="3" placeholder="Enter shipment update details"></textarea>
+<label>Current Location</label>
+<input id="update-location" required>
 
-        <button type="submit" id="update-btn">Save Tracking Update</button>
-      </form>
+<label>Shipment Status</label>
+<select id="status">
+<option value="Collected">Parcel Collected</option>
+<option value="In Transit">In Transit</option>
+<option value="At Customs">Arrived at Customs</option>
+<option value="Out for Delivery">Out for Delivery</option>
+<option value="Delivered">Delivered Successfully</option>
+<option value="Exception">Shipment Exception</option>
+</select>
 
-      <div id="update-message"></div>
-    </div>
+<label>Update Description</label>
+<textarea id="description" rows="3"></textarea>
 
-    <div class="panel">
-      <h3>Registered Shipments</h3>
-      <button id="refresh-btn">Refresh Shipments</button>
-      <div class="table-wrap" style="margin-top:20px">
-        <table>
-          <thead>
-            <tr>
-              <th>Tracking Number</th>
-              <th>Customer</th>
-              <th>Destination</th>
-              <th>Location</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="parcel-list"></tbody>
-        </table>
-      </div>
-      <div id="list-message" class="small"></div>
-    </div>
+<button type="submit" id="update-btn">Save Tracking Update</button>
+</form>
 
-  </section>
+<div id="update-message" class="message"></div>
+</div>
+
+<div class="panel">
+<h3>Registered Shipments</h3>
+<button id="refresh-btn">Refresh Shipments</button>
+
+<div class="table-wrap" style="margin-top:20px">
+<table>
+<thead>
+<tr>
+<th>Tracking Number</th>
+<th>Sender</th>
+<th>Sender Phone</th>
+<th>Receiver</th>
+<th>Receiver Phone</th>
+<th>Destination</th>
+<th>Location</th>
+<th>Status</th>
+<th>Expected Delivery</th>
+</tr>
+</thead>
+<tbody id="parcel-list"></tbody>
+</table>
+</div>
+
+<div id="list-message" class="small"></div>
+</div>
+
+</section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 
 <script>
-const ADMIN_ID = "55bff37b-8736-4de2-a56c-abb1f600fb37";
-
 const loginPanel = document.getElementById("login-panel");
 const dashboard = document.getElementById("dashboard");
-const loginMessage = document.getElementById("login-message");
 
-function showMessage(id, message) {
-  document.getElementById(id).textContent = message;
-}
-
-function showDashboard() {
-  loginPanel.classList.add("hidden");
-  dashboard.classList.remove("hidden");
-  document.getElementById("logout").classList.remove("hidden");
-  loadParcels();
+function message(id, text) {
+  document.getElementById(id).textContent = text;
 }
 
 async function checkAdmin() {
@@ -181,65 +201,68 @@ async function checkAdmin() {
 
   if (error || !data.user) return false;
 
-  if (data.user.id !== ADMIN_ID) {
+  const result = await supabaseClient.rpc("is_swiftlogistic_admin");
+
+  if (result.error || result.data !== true) {
     await supabaseClient.auth.signOut();
-    loginMessage.textContent = "Access denied. Administrator account required.";
+    message("login-message", "Access denied. Administrator access is required.");
     return false;
   }
 
   return true;
 }
 
-document.getElementById("login-btn").addEventListener("click", async function() {
+async function showDashboard() {
+  loginPanel.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  document.getElementById("logout").classList.remove("hidden");
+  await loadParcels();
+}
+
+document.getElementById("login-btn").addEventListener("click", async () => {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  loginMessage.textContent = "Signing in...";
+  message("login-message", "Signing in...");
 
   const {error} = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
+    email, password
   });
 
   if (error) {
-    loginMessage.textContent = error.message;
+    message("login-message", error.message);
     return;
   }
 
-  if (await checkAdmin()) showDashboard();
+  if (await checkAdmin()) await showDashboard();
 });
 
-document.getElementById("logout").addEventListener("click", async function() {
+document.getElementById("logout").addEventListener("click", async () => {
   await supabaseClient.auth.signOut();
   location.reload();
 });
 
-function makeTrackingNumber() {
-  return "SWL" + Date.now().toString().slice(-10) +
-    Math.floor(100 + Math.random() * 900);
-}
-
-document.getElementById("parcel-form").addEventListener("submit", async function(e) {
+document.getElementById("parcel-form").addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const button = document.getElementById("create-btn");
   button.disabled = true;
-  showMessage("create-message", "Registering shipment...");
+  message("create-message", "Registering shipment...");
 
   try {
-    const tracking = makeTrackingNumber();
-
     const parcel = {
-      tracking_number: tracking,
-      customer_name: document.getElementById("customer").value.trim(),
-      customer_email: document.getElementById("customer-email").value.trim() || null,
-      customer_phone: document.getElementById("phone").value.trim() || null,
+      sender_name: document.getElementById("sender-name").value.trim(),
+      sender_phone: document.getElementById("sender-phone").value.trim(),
+      sender_address: document.getElementById("sender-address").value.trim(),
+      receiver_name: document.getElementById("receiver-name").value.trim(),
+      receiver_email: document.getElementById("receiver-email").value.trim(),
+      receiver_phone: document.getElementById("receiver-phone").value.trim(),
+      receiver_address: document.getElementById("receiver-address").value.trim(),
       origin: document.getElementById("origin").value.trim(),
       destination: document.getElementById("destination").value.trim(),
-      sender_address: document.getElementById("sender").value.trim() || null,
-      receiver_address: document.getElementById("receiver").value.trim() || null,
-      current_location: document.getElementById("origin").value.trim(),
-      status: "Shipment Registered"
+      current_location: document.getElementById("location").value.trim(),
+      estimated_delivery: document.getElementById("delivery-date").value,
+      status: "Booked"
     };
 
     const {data, error} = await supabaseClient
@@ -254,80 +277,58 @@ document.getElementById("parcel-form").addEventListener("submit", async function
       .from("tracking_events")
       .insert({
         parcel_id: data.id,
-        location: parcel.origin,
-        status: "Shipment Registered",
+        event_status: "Booked",
+        location: parcel.current_location,
         description: "Shipment registered successfully."
       });
 
     if (eventError) {
-      showMessage("create-message",
-        "Shipment created, but its initial tracking event failed. Please contact support.");
+      message("create-message",
+        "Shipment created, but the tracking history could not be saved: " + eventError.message);
       return;
     }
 
-    showMessage("create-message",
-      "Shipment created successfully! Tracking number: " + tracking);
+    message("create-message",
+      "Shipment registered successfully! Tracking Number: " + data.tracking_number);
 
     document.getElementById("parcel-form").reset();
-    loadParcels();
+    await loadParcels();
 
   } catch (error) {
-    showMessage("create-message", "Error: " + error.message);
+    message("create-message", "Error: " + error.message);
   } finally {
     button.disabled = false;
   }
 });
 
-document.getElementById("update-form").addEventListener("submit", async function(e) {
+document.getElementById("update-form").addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const button = document.getElementById("update-btn");
   button.disabled = true;
-  showMessage("update-message", "Saving tracking update...");
+  message("update-message", "Saving tracking update...");
 
   try {
     const tracking = document.getElementById("update-tracking").value.trim();
-    const location = document.getElementById("location").value.trim();
+    const location = document.getElementById("update-location").value.trim();
     const status = document.getElementById("status").value;
     const description = document.getElementById("description").value.trim();
 
-    const {data: parcel, error} = await supabaseClient
-      .from("parcels")
-      .select("id")
-      .ilike("tracking_number", tracking)
-      .maybeSingle();
+    const {error} = await supabaseClient.rpc("admin_update_parcel", {
+      p_tracking_number: tracking,
+      p_status: status,
+      p_location: location,
+      p_description: description || status
+    });
 
     if (error) throw error;
-    if (!parcel) throw new Error("Tracking number not found.");
 
-    const {error: updateError} = await supabaseClient
-      .from("parcels")
-      .update({
-        current_location: location,
-        status: status,
-        updated_at: new Date().toISOString()
-      })
-      .eq("id", parcel.id);
-
-    if (updateError) throw updateError;
-
-    const {error: eventError} = await supabaseClient
-      .from("tracking_events")
-      .insert({
-        parcel_id: parcel.id,
-        location: location,
-        status: status,
-        description: description || status
-      });
-
-    if (eventError) throw eventError;
-
-    showMessage("update-message", "Tracking update saved successfully!");
+    message("update-message", "Shipment tracking updated successfully!");
     document.getElementById("update-form").reset();
-    loadParcels();
+    await loadParcels();
 
   } catch (error) {
-    showMessage("update-message", "Error: " + error.message);
+    message("update-message", "Error: " + error.message);
   } finally {
     button.disabled = false;
   }
@@ -335,17 +336,17 @@ document.getElementById("update-form").addEventListener("submit", async function
 
 async function loadParcels() {
   const list = document.getElementById("parcel-list");
-  const message = document.getElementById("list-message");
+  const statusMessage = document.getElementById("list-message");
 
-  message.textContent = "Loading shipments...";
+  statusMessage.textContent = "Loading shipments...";
 
   const {data, error} = await supabaseClient
     .from("parcels")
-    .select("tracking_number,customer_name,destination,current_location,status")
+    .select("tracking_number,sender_name,sender_phone,receiver_name,receiver_phone,destination,current_location,status,estimated_delivery")
     .order("created_at", {ascending: false});
 
   if (error) {
-    message.textContent = "Could not load shipments: " + error.message;
+    statusMessage.textContent = "Could not load shipments: " + error.message;
     return;
   }
 
@@ -356,10 +357,14 @@ async function loadParcels() {
 
     [
       parcel.tracking_number,
-      parcel.customer_name,
+      parcel.sender_name,
+      parcel.sender_phone,
+      parcel.receiver_name,
+      parcel.receiver_phone,
       parcel.destination,
       parcel.current_location,
-      parcel.status
+      parcel.status,
+      parcel.estimated_delivery
     ].forEach(value => {
       const cell = document.createElement("td");
       cell.textContent = value || "-";
@@ -369,7 +374,7 @@ async function loadParcels() {
     list.appendChild(row);
   });
 
-  message.textContent = data.length + " shipment(s) registered.";
+  statusMessage.textContent = data.length + " shipment(s) registered.";
 }
 
 document.getElementById("refresh-btn").addEventListener("click", loadParcels);
@@ -378,7 +383,7 @@ document.getElementById("refresh-btn").addEventListener("click", loadParcels);
   const {data} = await supabaseClient.auth.getSession();
 
   if (data.session && await checkAdmin()) {
-    showDashboard();
+    await showDashboard();
   }
 })();
 </script>
